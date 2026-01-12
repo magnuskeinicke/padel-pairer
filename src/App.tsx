@@ -145,10 +145,10 @@ function App() {
                   <div className="absolute inset-0 opacity-30 blur-[1px] [background-image:radial-gradient(#0369a1_1px,transparent_0)] [background-size:12px_12px]" />
 
                   <div className="absolute left-7 top-2 rounded-md bg-white/85 px-2 py-1 text-xs font-semibold text-slate-800 shadow-sm">
-                    {court.topLeft.name}
+                    {court.topRight.name}
                   </div>
                   <div className="absolute right-7 top-2 rounded-md bg-white/85 px-2 py-1 text-xs font-semibold text-slate-800 shadow-sm">
-                    {court.topRight.name}
+                    {court.topLeft.name}
                   </div>
                   <div className="absolute left-7 bottom-2 rounded-md bg-white/85 px-2 py-1 text-xs font-semibold text-slate-800 shadow-sm">
                     {court.bottomLeft.name}
