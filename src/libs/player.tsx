@@ -1,3 +1,5 @@
+import { t } from "../i18n";
+
 export type Preference = "left" | "right" | "unicorn" | "";
 
 export type PlayerType = {
@@ -21,7 +23,7 @@ export function Player({ player, onDelete, onUpdate, isIncomplete }: PlayerProps
     <div className="group flex flex-col gap-1.5 rounded-md border border-slate-200 bg-white/85 p-1.5 shadow-sm backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md">
       <div className="flex flex-col gap-1">
         <label className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
-          Player name
+          {t("playerNameLabel")}
         </label>
         <input
           type="text"
@@ -32,7 +34,7 @@ export function Player({ player, onDelete, onUpdate, isIncomplete }: PlayerProps
       </div>
       <div className="flex flex-col gap-1">
         <label className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
-          Court side
+          {t("courtSideLabel")}
         </label>
         <select
           value={player.preference}
@@ -43,17 +45,17 @@ export function Player({ player, onDelete, onUpdate, isIncomplete }: PlayerProps
           }
           className={`w-full rounded-md border px-2 py-1 text-[13px] text-slate-900 shadow-sm outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-200 ${inputHighlight}`}
         >
-          <option value="">Choose side</option>
-          <option value="left">Left Side</option>
-          <option value="right">Right Side</option>
-          <option value="unicorn">Unicorn</option>
+          <option value="">{t("chooseSideOption")}</option>
+          <option value="left">{t("sideLeft")}</option>
+          <option value="right">{t("sideRight")}</option>
+          <option value="unicorn">{t("sideUnicorn")}</option>
         </select>
       </div>
       <button
         onClick={() => onDelete(player.id)}
         className="rounded-md border border-red-200 bg-red-500/90 px-2 py-1 text-[11px] font-semibold text-white shadow-sm transition duration-200 hover:bg-red-500 focus:outline-none focus:ring-2 focus:ring-red-200"
       >
-        Remove player
+        {t("removePlayerButton")}
       </button>
     </div>
   );

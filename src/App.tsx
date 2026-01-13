@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Player, type PlayerType, type Preference } from "./libs/player";
+import { t } from "./i18n";
 
 type Court = {
   topLeft: PlayerType;
@@ -41,6 +42,12 @@ function App() {
     leftCount > totalPlayers / 2 || rightCount > totalPlayers / 2;
   const dominantPreference =
     leftCount > rightCount ? "left" : rightCount > leftCount ? "right" : "";
+  const dominantPreferenceLabel =
+    dominantPreference === "left"
+      ? t("sideLeftLower")
+      : dominantPreference === "right"
+        ? t("sideRightLower")
+        : "";
   const canGenerate =
     !hasInvalidCount && !hasPreferenceImbalance && !hasMissingFields;
 
@@ -109,13 +116,13 @@ function App() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
           <header className="flex flex-col gap-2">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-emerald-700/80">
-              Padel Pairer
+              {t("appName")}
             </p>
             <h1 className="text-xl font-semibold text-slate-900">
-              Generated pairings
+              {t("generatedPairingsHeading")}
             </h1>
             <p className="text-sm text-slate-600">
-              Courts are ordered and players are positioned by side preference.
+              {t("generatedPairingsDescription")}
             </p>
           </header>
           <div className="flex flex-wrap items-center gap-2">
@@ -124,7 +131,14 @@ function App() {
               onClick={() => setCourts([])}
               className="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition duration-200 hover:border-emerald-200 hover:text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-200"
             >
-              Back to players
+              {t("backToPlayersButton")}
+            </button>
+            <button
+              type="button"
+              onClick={generatePairings}
+              className="rounded-md border border-emerald-200 bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition duration-200 hover:bg-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
+            >
+              {t("regenerateButton")}
             </button>
           </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -134,7 +148,7 @@ function App() {
                 className="rounded-lg border border-emerald-100 bg-gradient-to-br from-emerald-50 to-emerald-100 p-2 shadow-sm"
               >
                 <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-700/70">
-                  Court {index + 1}
+                  {t("courtLabel", { number: index + 1 })}
                 </div>
                 <div className="relative mx-auto h-40 w-full max-w-[280px] overflow-hidden rounded-md bg-gradient-to-br from-sky-500/80 via-sky-500/70 to-sky-600/80">
                   <div className="absolute left-2 right-2 top-1/2 h-[3px] -translate-y-1/2 bg-sky-900/70" />
@@ -169,13 +183,13 @@ function App() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-5">
         <header className="flex flex-col gap-2">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-emerald-700/80">
-            Padel Pairer
+            {t("appName")}
           </p>
           <h1 className="text-xl font-semibold text-slate-900">
-            Player preferences
+            {t("playerPreferencesHeading")}
           </h1>
           <p className="max-w-2xl text-sm text-slate-600">
-            Keep the roster tidy and select each player&apos;s preferred side.
+            {t("playerPreferencesDescription")}
           </p>
         </header>
         <div className="flex flex-wrap items-center gap-3">
@@ -185,19 +199,21 @@ function App() {
             onClick={generatePairings}
             className="rounded-md border border-emerald-200 bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-200 disabled:text-slate-500"
           >
-            Generate pairings
+            {t("generatePairingsButton")}
           </button>
           {!canGenerate && (
             <p className="text-xs text-slate-500">
               {hasMissingFields &&
-                "Fill in every player name and side before generating."}
+                t("errorMissingFields")}
               {!hasMissingFields &&
                 hasInvalidCount &&
-                "Player count must be a multiple of 4."}
+                t("errorInvalidCount")}
               {!hasMissingFields &&
                 !hasInvalidCount &&
                 hasPreferenceImbalance &&
-                `Too many players prefer the ${dominantPreference} side to honor preferences.`}
+                t("errorPreferenceImbalance", {
+                  side: dominantPreferenceLabel,
+                })}
             </p>
           )}
         </div>
@@ -223,7 +239,7 @@ function App() {
             }
             className="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition duration-200 hover:border-emerald-200 hover:text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-200"
           >
-            Add 4 players
+            {t("add4PlayersButton")}
           </button>
           <button
             type="button"
@@ -244,18 +260,18 @@ function App() {
             }
             className="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition duration-200 hover:border-emerald-200 hover:text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-200"
           >
-            Add 1 player
+            {t("add1PlayerButton")}
           </button>
           <button
             type="button"
             onClick={() => setPlayers((prev) => prev.slice(0, -4))}
             className="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition duration-200 hover:border-red-200 hover:text-red-600 focus:outline-none focus:ring-2 focus:ring-red-200"
           >
-            Delete 4 players
+            {t("delete4PlayersButton")}
           </button>
         </div>
         <div className="grid grid-cols-4 gap-2">
-          {players.map((player) => (
+          {[...players].reverse().map((player) => (
             <Player
               key={player.id}
               player={player}
